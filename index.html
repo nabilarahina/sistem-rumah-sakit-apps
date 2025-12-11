@@ -27,23 +27,51 @@
                 500: '#22c55e', // Green
                 600: '#16a34a',
               }
+            },
+            keyframes: {
+              'fade-in-up': {
+                '0%': { opacity: '0', transform: 'translateY(10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            },
+            animation: {
+              'fade-in-up': 'fade-in-up 0.5s ease-out',
             }
           }
         }
       }
     </script>
-  <script type="importmap">
+    <!-- Error Handler untuk Debugging -->
+    <script>
+      window.addEventListener('error', function(e) {
+        const root = document.getElementById('root');
+        // Hanya tampilkan jika root masih kosong (belum ada konten aplikasi)
+        if (root && root.innerHTML.trim() === '') {
+          document.body.innerHTML = `
+            <div style="padding: 20px; color: #721c24; background-color: #f8d7da; border: 1px solid #f5c6cb; margin: 20px; border-radius: 5px; font-family: sans-serif;">
+              <h3 style="margin-top: 0;">Terjadi Kesalahan Aplikasi</h3>
+              <p>Error: ${e.message}</p>
+              <p style="font-size: 0.8em; color: #555;">Jika error menyebutkan "Minified React error #31", biasanya ini masalah versi importmap.</p>
+            </div>
+          `;
+        }
+      });
+    </script>
+    <script type="importmap">
 {
   "imports": {
+    "react": "https://esm.sh/react@18.2.0?dev",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client?dev",
+    "react-dom": "https://esm.sh/react-dom@18.2.0?dev",
+    "lucide-react": "https://esm.sh/lucide-react@0.263.1?dev",
     "react-dom/": "https://esm.sh/react-dom@^19.2.1/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.559.0",
-    "react/": "https://esm.sh/react@^19.2.1/",
-    "react": "https://esm.sh/react@^19.2.1"
+    "react/": "https://esm.sh/react@^19.2.1/"
   }
 }
 </script>
-</head>
+  </head>
   <body class="bg-gray-50 text-slate-800 antialiased">
     <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
   </body>
 </html>
